@@ -1,0 +1,10 @@
+build/
+cmake-build-*/
+delivery.txt
+delivery-test.txt
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
