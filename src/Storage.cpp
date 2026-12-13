@@ -37,6 +37,7 @@ void Storage::load(DeliveryService& service, const fs::path& file) {
         throw std::runtime_error("Ошибка чтения заголовка файла.");
 
     DeliveryService restored;
+    // Курьеры
     for (int i = 0; i < courierCount; ++i) {
         int id;
         std::string type, name;
@@ -44,6 +45,7 @@ void Storage::load(DeliveryService& service, const fs::path& file) {
             throw std::runtime_error("Повреждена запись курьера.");
         restored.addCourier(name, type);
     }
+    // Заказы
     for (int i = 0; i < orderCount; ++i) {
         int id, courierId, code;
         std::string recipient, address;
@@ -52,7 +54,6 @@ void Storage::load(DeliveryService& service, const fs::path& file) {
             || id != i + 1 || code < 0 || code > static_cast<int>(OrderStatus::Cancelled))
             throw std::runtime_error("Повреждена запись заказа.");
 
-        // Повторяем допустимый путь к сохранённому статусу.
         restored.addOrder(recipient, address, km);
         auto& order = restored.findOrder(id);
         auto status = static_cast<OrderStatus>(code);

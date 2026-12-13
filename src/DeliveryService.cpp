@@ -20,7 +20,6 @@ int DeliveryService::addCourier(const std::string& name, const std::string& type
     return id;
 }
 
-// Записи не удаляются и хранятся в порядке создания.
 Order& DeliveryService::findOrder(int id) {
     if (id < 1 || static_cast<size_t>(id) > orders_.size())
         throw std::out_of_range("Заказ не найден.");
@@ -38,7 +37,7 @@ void DeliveryService::assignCourier(int orderId, int courierId) {
 }
 
 int DeliveryService::distributeOrders() {
-    // Индекс совпадает с ID. Нулевой элемент не используется.
+    // Загрузка по ID курьера
     std::vector<int> load(couriers_.size() + 1, 0);
     for (const auto& order : orders_) {
         if (order.active())
